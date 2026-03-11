@@ -1,0 +1,50 @@
+/* Shared basics */
+body { background: #000; color: #fff; font-family: sans-serif; margin: 0; }
+.nav-menu { background: #222; padding: 15px; text-align: center; }
+.nav-menu a { color: #00d4ff; margin: 0 10px; text-decoration: none; font-weight: bold; }
+img { width: 100%; border-radius: 5px; margin: 10px 0; }
+
+.grid-container {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+    /* Define areas for mobile */
+    grid-template-areas: 
+        "header"
+        "main"
+        "side"
+        "extra"
+        "footer";
+}
+
+/* Tablet and Desktop Layout */
+@media (min-width: 768px) {
+    .grid-container {
+        grid-template-columns: 2fr 1fr;
+        grid-template-areas: 
+            "header header"
+            "main side"
+            "extra extra"
+            "footer footer";
+    }
+}
+
+.header { grid-area: header; background: #111; padding: 20px; border-bottom: 2px solid #00d4ff; }
+.main-content { grid-area: main; background: #111; padding: 20px; border-radius: 8px; }
+.sidebar { grid-area: side; background: #111; padding: 20px; border-radius: 8px; }
+.extra { grid-area: extra; background: #111; padding: 20px; border-radius: 8px; }
+
+/* Footer Styling */
+.footer { 
+    grid-area: footer; 
+    padding: 30px; 
+    background: #222; 
+    text-align: center; 
+    border-top: 1px solid #444; 
+    margin-top: 20px;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #333; padding: 8px; text-align: left; }
